@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,544 +20,541 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
   <style>
-    :root{
-      --bg: #0c0a1c;
-      --bg-2: #160e3b;
-      --accent: #8a2be2;
-      --accent-2: #38bdf8;
-      --accent-3: #22d3ee;
-      --text: #f3f4f6;
-      --muted: #a5a7b7;
-      --card: rgba(255, 255, 255, 0.05);
-      --card-stroke: rgba(255, 255, 255, 0.1);
-      --glow: rgba(56, 189, 248, 0.2);
-      --danger: #ff6b6b;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --shadow: 0 10px 25px rgba(0,0,0,.35), 0 10px 40px rgba(56,189,248,.05);
-      --radius: 16px;
-      --radius-sm: 10px;
-      --radius-lg: 26px;
-      --grad-1: radial-gradient(1200px 800px at 10% -10%, rgba(138, 43, 226, .15), transparent 50%),
-                radial-gradient(1200px 800px at 110% 10%, rgba(34, 211, 238, .12), transparent 50%),
-                radial-gradient(800px 600px at 50% 110%, rgba(56, 189, 248, .08), transparent 40%);
+    /* CSS CSS Variable tokens for Dual-Theme Setup */
+    :root[data-theme="dark"] {
+      --bg: #050409;
+      --bg-gradient: linear-gradient(180deg, #050409 0%, #0d0a1b 100%);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --card-bg: rgba(17, 12, 33, 0.45);
+      --card-stroke: rgba(255, 255, 255, 0.08);
+      --card-hover-stroke: rgba(168, 85, 247, 0.4);
+      --accent: #a855f7;
+      --accent-light: #c084fc;
+      --accent-secondary: #06b6d4;
+      --accent-glow: rgba(168, 85, 247, 0.15);
+      --input-bg: rgba(255, 255, 255, 0.03);
+      --terminal-bg: #0a0814;
+      --kbd-bg: rgba(255, 255, 255, 0.1);
     }
-    *{box-sizing:border-box}
+
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-gradient: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-stroke: rgba(15, 23, 42, 0.08);
+      --card-hover-stroke: rgba(139, 92, 246, 0.5);
+      --accent: #7c3aed;
+      --accent-light: #8b5cf6;
+      --accent-secondary: #0891b2;
+      --accent-glow: rgba(124, 58, 237, 0.08);
+      --input-bg: rgba(15, 23, 42, 0.03);
+      --terminal-bg: #0f172a;
+      --kbd-bg: rgba(15, 23, 42, 0.08);
+    }
+
+    /* Core Styles & Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
       color: var(--text);
       line-height: 1.6;
-      letter-spacing: 0.2px;
+      transition: background 0.3s ease, color 0.3s ease;
       scroll-behavior: smooth;
     }
-    
-    /* Background grid and ambient lights */
-    .bg-art {
+
+    /* Modern Background Aesthetic Grid */
+    .bg-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background: var(--grad-1);
       z-index: -1;
-      transform: translateZ(0);
-      will-change: transform, opacity;
-      animation: bgFloat 20s ease-in-out infinite alternate;
-    }
-    .bg-art::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(var(--card-stroke) 1px, transparent 1px);
       background-size: 24px 24px;
-      opacity: 0.35;
+      mask-image: radial-gradient(circle at 50% 50%, black 60%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 60%, transparent 100%);
+      opacity: 0.7;
     }
-    @keyframes bgFloat {
-      0% { transform: translate3d(0,0,0) scale(1); }
-      100% { transform: translate3d(0,-8px,0) scale(1.01); }
+
+    /* Focus States for Improved Accessibility */
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
-    
-    a { color: var(--accent-2); text-decoration: none; transition: color .25s ease; }
-    a:hover { color: var(--accent-3); }
-    
+
+    /* Structural Header Nav Layout */
     header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(12, 10, 28, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(var(--bg), 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--card-stroke);
-      transition: background .3s ease;
     }
     .nav {
-      max-width: 1100px; margin: 0 auto; padding: 16px 20px;
+      max-width: 1200px; margin: 0 auto; padding: 14px 24px;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .brand {
-      display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.4px;
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16px; }
+    .brand-logo {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      box-shadow: 0 0 16px var(--accent-glow);
     }
-    .brand .logo {
-      width: 32px; height: 32px; border-radius: 8px;
-      background: conic-gradient(from 220deg at 50% 50%, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
-      box-shadow: 0 0 0 3px rgba(138,43,226,.18), 0 8px 24px var(--glow);
-      border: 1px solid var(--card-stroke);
-      transition: transform .4s cubic-bezier(.2,.8,.2,1);
-    }
-    .brand:hover .logo { transform: rotate(10deg) scale(1.05); }
     
-    .menu { display: flex; gap: 12px; }
+    .nav-controls { display: flex; align-items: center; gap: 14px; }
+    .menu { display: flex; gap: 8px; }
     .menu a {
-      padding: 8px 14px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 600; transition: background .25s ease, color .25s ease;
+      padding: 8px 14px; border-radius: 8px; color: var(--text-muted); font-size: 14px; font-weight: 500; transition: color 0.2s, background 0.2s;
     }
-    .menu a:hover { background: var(--card); color: var(--text); }
+    .menu a:hover { color: var(--text); background: var(--input-bg); }
+    
+    /* Theme Toggle Switcher Button */
+    .theme-toggle {
+      background: none; border: 1px solid var(--card-stroke);
+      width: 38px; height: 38px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text); transition: background 0.2s, border-color 0.2s;
+    }
+    .theme-toggle:hover { background: var(--input-bg); border-color: var(--accent); }
+    .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+    /* Bento Grid container rules */
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
     
-    /* Hero section styling */
-    .hero {
-      padding: 50px 0 30px;
-      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center;
-    }
-    .hero-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-      border: 1px solid var(--card-stroke);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      box-shadow: var(--shadow);
-      position: relative; overflow: hidden;
-      isolation: isolate;
-      transform: translateY(12px);
-      opacity: 0;
-      transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease;
-    }
-    .hero-card.reveal { transform: translateY(0); opacity: 1; }
-    .hero-card::after {
-      content: ""; position: absolute; inset: -2px;
-      background: radial-gradient(600px 250px at -10% 0%, rgba(138,43,226,.12), transparent 45%),
-                  radial-gradient(600px 220px at 110% 10%, rgba(56,189,248,.12), transparent 45%);
-      z-index: -1;
-    }
-    .kicker { color: var(--accent-3); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; }
-    h1 { margin: 12px 0 8px; font-size: 46px; line-height: 1.15; letter-spacing: -0.5px; }
-    .subtitle { color: var(--muted); font-size: 18px; margin-bottom: 24px; max-width: 580px; }
-    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-    
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px;
-      border-radius: 12px; font-weight: 600; font-size: 14px; border: 1px solid var(--card-stroke);
-      box-shadow: 0 4px 12px rgba(0,0,0,.2);
-      transition: transform .2s ease, box-shadow .25s ease, filter .25s ease;
-    }
-    .btn.primary {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-      color: white;
-      border: none;
-    }
-    .btn.ghost {
-      background: rgba(255,255,255,.03);
-      color: var(--text);
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.3); filter: brightness(1.1); }
-    
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--muted);
-      background: rgba(255,255,255,.04); border: 1px solid var(--card-stroke);
-    }
-    
-    .avatar {
-      background: linear-gradient(145deg, rgba(138,43,226,.08), rgba(34,211,238,.06));
-      border: 1px solid var(--card-stroke);
-      border-radius: var(--radius-lg);
-      padding: 30px; display: grid; place-items: center; min-height: 280px;
-      box-shadow: var(--shadow);
-      transform: translateY(12px);
-      opacity: 0;
-      transition: transform .7s cubic-bezier(.2,.8,.2,1) .08s, opacity .7s ease .08s;
-    }
-    .avatar.reveal { transform: translateY(0); opacity: 1; }
-    .avatar .circle {
-      width: 170px; height: 170px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.15), rgba(255,255,255,.03) 50%),
-                  conic-gradient(from 210deg, var(--accent-2), var(--accent), var(--accent-3), var(--accent-2));
-      border: 2px solid rgba(255,255,255,.2);
-      box-shadow: 0 10px 30px var(--glow);
-      transform: translateZ(0);
-      animation: pulse 7s ease-in-out infinite alternate;
-      overflow: hidden;
-      position: relative;
-    }
-    .avatar .circle .photo{
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.03); } }
-
-    section { margin-top: 64px; }
-    .section-title { font-size: 24px; font-weight: 800; letter-spacing: -0.2px; margin-bottom: 8px; }
-    .section-subtitle { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
-
-    /* Cards & Project Grid */
-    .cards {
+    .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 20px;
     }
-    .card {
+    
+    .bento-card {
       grid-column: span 6;
-      background: var(--card);
+      background: var(--card-bg);
       border: 1px solid var(--card-stroke);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
       position: relative;
       overflow: hidden;
-      transition: transform .25s cubic-bezier(.25,.8,.25,1), border-color .25s ease, box-shadow .25s ease, opacity .6s ease;
-      transform: translateY(15px);
-      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
     }
-    .card.reveal { transform: translateY(0); opacity: 1; }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56,189,248,.4);
-      box-shadow: 0 16px 36px rgba(56,189,248,.08), var(--shadow);
+    .bento-card:hover {
+      border-color: var(--card-hover-stroke);
+      box-shadow: 0 8px 30px var(--accent-glow);
     }
     
-    /* Interactive Card Mouse Spotlight Track effect */
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.06), transparent 80%);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.30s;
+    /* Mouse spotlight hover element interaction */
+    .bento-card::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.04), transparent 80%);
+      transition: opacity 0.3s; z-index: 1;
     }
-    .card:hover::before {
-      opacity: 1;
+    .bento-card:hover::before { opacity: 1; }
+
+    /* Custom Responsive spans for bento layouts */
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+
+    /* Typography rules */
+    .kicker { color: var(--accent-light); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+    .main-title { font-size: 42px; font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 12px; }
+    .subtitle { color: var(--text-muted); font-size: 16px; margin-bottom: 24px; max-width: 580px; }
+    
+    /* Interactive Terminal Window Widget Styles */
+    .terminal-card {
+      background: var(--terminal-bg);
+      border: 1px solid var(--card-stroke);
+      border-radius: 14px;
+      overflow: hidden;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      display: flex;
+      flex-direction: column;
+      height: 280px;
+    }
+    .terminal-header {
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+    .terminal-title { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+    .terminal-body {
+      padding: 16px;
+      flex-grow: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .terminal-line { display: flex; gap: 8px; }
+    .terminal-prompt { color: #f472b6; font-weight: bold; }
+    .terminal-output { color: #e2e8f0; }
+    .terminal-input-row { display: flex; align-items: center; gap: 8px; }
+    .terminal-input {
+      background: none; border: none; color: #34d399; outline: none;
+      font-family: inherit; font-size: inherit; width: 100%;
     }
 
-    .card h3 { margin: 12px 0 8px; font-size: 19px; letter-spacing: -0.1px; }
-    .card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    /* Core Action buttons */
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 10px; font-weight: 600; font-size: 13px; border: 1px solid var(--card-stroke);
+      color: var(--text); background: var(--input-bg); transition: background 0.2s, border-color 0.2s;
+    }
+    .btn:hover { background: var(--card-bg); border-color: var(--accent); }
+    .btn.primary {
+      background: var(--accent); color: white; border: none;
+    }
+    .btn.primary:hover { background: var(--accent-light); }
+
+    /* Skills Grid layout inside bento cards */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
+    .skill-badge {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .skill-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; }
+    .skill-bar { height: 4px; background: rgba(255, 255, 255, 0.05); border-radius: 2px; overflow: hidden; }
+    .skill-bar-inner { height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1s ease-out; }
+
+    /* Interactive Live Projects Control Panels */
+    .filter-bar {
+      display: flex; gap: 10px; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .search-input {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      border-radius: 10px; padding: 8px 14px; color: var(--text); font-size: 13px;
+      width: 100%; max-width: 260px; outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
     
-    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      color: var(--text-muted); padding: 6px 12px; border-radius: 8px; font-size: 12px;
+      cursor: pointer; font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent); color: white; border-color: var(--accent);
+    }
+
+    /* Live project card styling */
+    .project-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    }
+    .project-card {
+      grid-column: span 6;
+      background: var(--card-bg); border: 1px solid var(--card-stroke);
+      border-radius: 16px; padding: 22px; display: flex; flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover {
+      transform: translateY(-2px); border-color: var(--card-hover-stroke);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .project-card h3 { font-size: 17px; margin-bottom: 6px; font-weight: 700; letter-spacing: -0.2px; }
+    .project-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; flex-grow: 1; }
+    
+    .tags-container { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
     .tag {
-      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.1); color: #e2e8f0;
-      transition: transform .2s ease, background .2s ease;
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
+      border: 1px solid var(--card-stroke); color: var(--text); background: var(--input-bg);
     }
-    .tag:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.1); }
+    
+    /* Project Link styling */
+    .proj-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent-light); }
+    .proj-link:hover { color: var(--accent-secondary); }
 
-    .skills {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    /* Skeleton Loading states */
+    .skeleton-card {
+      grid-column: span 6; background: var(--card-bg); border: 1px solid var(--card-stroke);
+      border-radius: 16px; padding: 22px; height: 160px; display: flex; flex-direction: column; gap: 12px;
     }
-    .skill {
-      background: var(--card); border: 1px solid var(--card-stroke);
-      border-radius: var(--radius-sm); padding: 20px;
-      transform: translateY(15px);
-      opacity: 0;
-      transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
+    .skeleton-line {
+      height: 12px; background: rgba(255,255,255,0.05); border-radius: 4px;
+      position: relative; overflow: hidden;
     }
-    .skill.reveal { transform: translateY(0); opacity: 1; }
-    .meter {
-      position: relative; height: 8px; background: rgba(255,255,255,.05);
-      border: 1px solid var(--card-stroke); border-radius: 999px; overflow: hidden; margin: 12px 0;
+    .skeleton-line::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%); animation: shimmer 1.5s infinite;
     }
-    .meter span {
-      position: absolute; inset: 0; width: var(--val, 60%);
-      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
-      box-shadow: inset 0 0 6px rgba(34,211,238,.4);
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: fill 1.6s cubic-bezier(.25,.8,.25,1) forwards;
-      animation-delay: .2s;
-    }
-    @keyframes fill { to { transform: scaleX(1); } }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
 
-    .contact {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px;
+    /* Interactive Email Clip panel button */
+    .email-copier {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      border-radius: 10px; padding: 12px; display: flex; align-items: center;
+      justify-content: space-between; cursor: pointer; transition: background 0.2s; position: relative;
     }
-    .panel {
-      background: var(--card); border: 1px solid var(--card-stroke);
-      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
-      transform: translateY(15px); opacity: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
+    .email-copier:hover { background: rgba(255,255,255,0.04); }
+    .copy-tooltip {
+      position: absolute; bottom: -30px; right: 12px; font-size: 11px;
+      background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
-    .panel.reveal { transform: translateY(0); opacity: 1; }
-    .contact .links { display: flex; gap: 12px; flex-wrap: wrap; }
-    .contact .links a {
-      border: 1px solid var(--card-stroke); padding: 10px 16px; border-radius: 10px;
-      background: rgba(255,255,255,.02); color: var(--text); font-size: 14px; font-weight: 600; transition: transform .2s ease, border-color .25s ease, background .25s ease;
-    }
-    .contact .links a:hover { border-color: rgba(56,189,248,.4); background: rgba(255,255,255,.06); transform: translateY(-1px); }
+    .copy-tooltip.show { opacity: 1; }
 
     footer {
-      margin-top: 80px; padding: 32px 20px; text-align: center;
-      border-top: 1px solid var(--card-stroke);
-      color: var(--muted); font-size: 14px;
-    }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-
-    /* Collapsible side tray drawer */
-    .tray-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.6); opacity:0; pointer-events:none; transition: opacity .3s ease; z-index: 30; }
-    .tray-overlay.show{ opacity:1; pointer-events:auto; }
-    .tray{ position:fixed; top:0; right:0; height:100vh; width:min(85vw, 320px); background:linear-gradient(180deg, rgba(15,12,36,0.98), rgba(27,17,73,0.98)); border-left:1px solid var(--card-stroke); box-shadow: -10px 0 30px rgba(0,0,0,.4); transform: translateX(105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); z-index:31; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); visibility: hidden; }
-    .tray.open{ transform: translateX(0); visibility: visible; }
-    .tray-header{ display:flex; align-items:center; justify-content: space-between; padding:20px; border-bottom:1px solid var(--card-stroke); }
-    .tray-body{ padding:20px; display:flex; flex-direction:column; gap:12px; }
-    .tray a{ color: var(--text); font-weight: 600; padding: 10px 14px; border-radius: 8px; transition: background 0.25s ease; }
-    .tray a:hover{ color: var(--accent-3); background: rgba(255, 255, 255, 0.04); }
-    .tray-toggle{ margin-left:8px; border:1px solid var(--card-stroke); background: rgba(255,255,255,.03); color: var(--text); border-radius: 8px; padding:8px 12px; font-weight:700; font-size: 13px; cursor:pointer; transition: transform .2s ease, border-color .25s ease, background .25s ease; }
-    .tray-toggle:hover{ transform: translateY(-1px); border-color: rgba(56,189,248,.4); }
-
-    /* Star counter badge style */
-    .stars-badge {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 12px;
-      color: var(--warning); background: rgba(245, 158, 11, 0.1);
-      padding: 2px 8px; border-radius: 999px; margin-left: auto;
+      text-align: center; color: var(--text-muted); font-size: 13px;
+      padding: 40px 24px; border-top: 1px solid var(--card-stroke); margin-top: 60px;
     }
 
-    @media (max-width: 980px){
-      .hero { grid-template-columns: 1fr; gap: 40px; }
-      .avatar { min-height: 220px; order: -1; }
-      .cards .card { grid-column: span 12; }
-      .skills { grid-template-columns: 1fr 1fr; }
-      .contact { grid-template-columns: 1fr; }
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .bento-card, .span-8, .span-4 { grid-column: span 12; }
+      .project-card, .skeleton-card { grid-column: span 12; }
     }
-    @media (max-width: 560px){
-      h1 { font-size: 36px; }
-      .menu { display: none; }
-      .skills { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .nav-controls .menu { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-art"></div>
+  <div class="bg-grid"></div>
+  
   <header>
     <nav class="nav">
       <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-logo" aria-hidden="true"></div>
         <span class="mono">Harsha Anand Raj Pammi</span>
       </div>
-      <div class="menu">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
+      <div class="nav-controls">
+        <div class="menu">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="theme-toggle" id="theme-btn" aria-label="Toggle Color Theme">
+          <svg id="theme-icon" viewBox="0 0 24 24">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+          </svg>
+        </button>
       </div>
-      <button class="tray-toggle" aria-controls="side-tray" aria-expanded="false">Menu</button>
     </nav>
   </header>
 
-  <div class="tray-overlay" id="tray-overlay" hidden></div>
-  <aside class="tray" id="side-tray" aria-hidden="true">
-    <div class="tray-header">
-      <strong>Quick Links</strong>
-      <button class="tray-toggle" aria-controls="side-tray" aria-expanded="true">Close</button>
-    </div>
-    <div class="tray-body">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </aside>
-
   <main class="container">
-    <section class="hero" id="about">
-      <div class="hero-card">
-        <div class="badge">Open Source • Clean Code • Architecture</div>
-        <h1>Hi, I’m Harsha Anand Raj Pammi</h1>
-        <p class="subtitle">Full-stack software engineer building highly scalable web systems. Focused on crafting robust backends, type-safe APIs, responsive and accessible client UIs, and automated delivery pipelines.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
-          <a class="btn ghost" href="#projects">Explore Projects</a>
+    <!-- Bento Grid Segment -->
+    <div class="bento-grid" id="about">
+      <!-- Intro Bento Card -->
+      <div class="bento-card span-8">
+        <div class="kicker">Systems & Application Engineering</div>
+        <h1 class="main-title">Harsha Anand Raj Pammi</h1>
+        <p class="subtitle">Full-stack software engineer designing modular application architectures, custom server microservices, and reactive data pipelines. Committed to type-safe systems and maintainable patterns.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">GitHub Link</a>
+          <a class="btn" href="#projects">Explore Repos</a>
         </div>
       </div>
-      <div class="avatar">
-        <div class="circle" role="img" aria-label="Profile image of Harsha Anand Raj Pammi">
-          <img class="photo" src="https://github.com/Tronnnnnnnnnn.png" alt="Harsha Anand Raj Pammi's profile photo" />
+
+      <!-- Quick Interactive Developer Terminal Bento Card -->
+      <div class="bento-card span-4">
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+            <span class="terminal-title">guest@harsha-pammi:~</span>
+          </div>
+          <div class="terminal-body" id="term-body">
+            <div class="terminal-line">
+              <span class="terminal-output">Welcome. Type "help" to start.</span>
+            </div>
+          </div>
+          <div class="terminal-header" style="border-top:1px solid rgba(255,255,255,0.05); border-bottom:none;">
+            <span class="terminal-prompt">&gt;</span>
+            <input class="terminal-input" id="term-input" autocomplete="off" placeholder="Type here..." aria-label="Terminal Input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Tooling / Interactive Skills Bento Card -->
+      <div class="bento-card span-12" id="skills">
+        <div class="kicker">Core Proficiencies</div>
+        <h2 style="font-size:22px; font-weight:800; margin-bottom:20px;">Architecture & Framework Toolset</h2>
+        <div class="skills-grid">
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>TypeScript</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="85%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>React / Next.js</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="80%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>Node.js</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="80%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>PostgreSQL / SQL</span>
+              <span>75%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="75%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>Python & APIs</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="70%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>Docker & CI/CD</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="70%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Open Source Projects Section -->
+    <section id="projects" style="margin-top:60px;">
+      <div style="margin-bottom:24px;">
+        <div class="kicker">Live Repository Feed</div>
+        <h2 style="font-size:24px; font-weight:800; margin-bottom:8px;">Open Source Integrations</h2>
+        <p style="color:var(--text-muted); font-size:14px;">Filtered directly from your active GitHub repositories via client-side endpoints.</p>
+      </div>
+
+      <!-- Live Search & Filtering Panels -->
+      <div class="filter-bar">
+        <div class="filter-tags" id="language-filters">
+          <button class="filter-btn active" data-filter="all">All Packages</button>
+          <button class="filter-btn" data-filter="TypeScript">TypeScript</button>
+          <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+          <button class="filter-btn" data-filter="Python">Python</button>
+        </div>
+        <input type="text" class="search-input" id="repo-search" placeholder="Search repository..." aria-label="Search repositories" />
+      </div>
+
+      <!-- Projects display grid -->
+      <div class="project-grid" id="projects-container">
+        <!-- Skeleton Loading Cards -->
+        <div class="skeleton-card">
+          <div class="skeleton-line" style="width: 40%"></div>
+          <div class="skeleton-line" style="width: 80%"></div>
+          <div class="skeleton-line" style="width: 60%"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-line" style="width: 30%"></div>
+          <div class="skeleton-line" style="width: 85%"></div>
+          <div class="skeleton-line" style="width: 50%"></div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">What I Do</h2>
-      <p class="section-subtitle">A collection of patterns and systems design frameworks I focus on daily.</p>
-      <div class="cards">
-        <article class="card" style="grid-column: span 12;">
-          <h3>Development Philosophy</h3>
-          <p>I design modern web platforms centered around maintainability, clean abstractions, and test-driven standards. My day-to-day workflow addresses microservices engineering, server state caching, and continuous automation.</p>
-          <div class="tags">
-            <span class="tag">TypeScript</span>
-            <span class="tag">React</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">GraphQL & REST</span>
-            <span class="tag">CI/CD Automation</span>
-            <span class="tag">System Design</span>
-          </div>
-        </article>
+    <!-- Credential & Certifications section -->
+    <section id="certifications" style="margin-top:60px;">
+      <div class="bento-card span-12">
+        <div class="kicker">Verified Credentials</div>
+        <h2 style="font-size:20px; font-weight:800; margin-bottom:8px;">Python 101 with IBM</h2>
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">Comprehensive analysis covering core data flows, functions, logic loops, API operations, and functional scripting foundations using the Python ecosystem.</p>
+        <a class="btn" href="https://www.credly.com/badges/16bce584-ec62-4df5-8c1c-8c276be5ea5f/linked_in?t=t94r7o" target="_blank" rel="noopener noreferrer" style="align-self: flex-start;">Verify IBM Credential →</a>
       </div>
     </section>
 
-    <section id="projects">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom: 24px;">
-        <div>
-          <h2 class="section-title" style="margin-bottom:6px;">Featured Work</h2>
-          <p class="section-subtitle" style="margin-bottom:0;">Showcasing active open-source contributions and development experiments.</p>
-        </div>
-        <div class="badge" id="repo-status">Displaying Local Backups</div>
-      </div>
-      
-      <div class="cards" id="projects-grid">
-        <!-- Static Fallback Content (Will remain if GitHub API is offline/rate limited) -->
-        <article class="card">
-          <div class="badge">Repository</div>
-          <h3>project-one</h3>
-          <p>Declarative toolkit for building modular data pipelines with clean DX paradigms.</p>
-          <div class="tags" style="margin-bottom:14px;">
-            <span class="tag">TypeScript</span>
-            <span class="tag">Node</span>
-            <span class="tag">Jest</span>
-          </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/project-one" target="_blank" rel="noopener noreferrer">Repository →</a></p>
-        </article>
-        
-        <article class="card">
-          <div class="badge">Repository</div>
-          <h3>ui-labs</h3>
-          <p>An accessible collection of modular frontend component patterns and custom primitives.</p>
-          <div class="tags" style="margin-bottom:14px;">
-            <span class="tag">React</span>
-            <span class="tag">Vite</span>
-            <span class="tag">Storybook</span>
-          </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/ui-labs" target="_blank" rel="noopener noreferrer">Repository →</a></p>
-        </article>
-
-        <article class="card">
-          <div class="badge">Repository</div>
-          <h3>infra-scripts</h3>
-          <p>Automated declarative configurations and custom build scripts designed for cloud integrations.</p>
-          <div class="tags" style="margin-bottom:14px;">
-            <span class="tag">Terraform</span>
-            <span class="tag">Docker</span>
-            <span class="tag">CI/CD</span>
-          </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/infra-scripts" target="_blank" rel="noopener noreferrer">Repository →</a></p>
-        </article>
-
-        <article class="card">
-          <div class="badge">Repository</div>
-          <h3>ml-playground</h3>
-          <p>Experimental scripts exploring standard model setups, vector abstractions, and micro APIs.</p>
-          <div class="tags" style="margin-bottom:14px;">
-            <span class="tag">Python</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">Notebooks</span>
-          </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/ml-playground" target="_blank" rel="noopener noreferrer">Repository →</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills">
-      <h2 class="section-title">Core Competency</h2>
-      <p class="section-subtitle">A structural map of development domains and technical proficiencies.</p>
-      <div class="skills">
-        <div class="skill">
-          <strong>Frontend Architecture</strong>
-          <div class="meter" style="--val: 85%"><span></span></div>
-          <div class="tags" style="margin-top: 10px;">
-            <span class="tag">React / Next.js</span><span class="tag">CSS Grid/Flexbox</span><span class="tag">TypeScript</span><span class="tag">A11y</span>
+    <!-- Interactive Custom Contact & Copy Panels -->
+    <section id="contact" style="margin-top:60px;">
+      <div class="bento-grid">
+        <div class="bento-card span-6">
+          <div class="kicker">Get in Touch</div>
+          <h2 style="font-size:22px; font-weight:800; margin-bottom:14px;">Drop an Inquiry</h2>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">Open to discussing development setups, API architecture, full-stack systems engineering, or technical inquiries.</p>
+          
+          <!-- Click to copy email widget panel -->
+          <div class="email-copier" id="copy-email-btn" tabindex="0" role="button" aria-label="Copy Email Address to clipboard">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:var(--accent-light); font-weight:bold;">Copy Primary Email</div>
+              <div style="font-size:14px; font-weight:600; font-family:'Fira Code', monospace;" id="email-address">harsha.pammi@outlook.com</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="copy-tooltip" id="copy-tip">Copied!</span>
           </div>
         </div>
-        <div class="skill">
-          <strong>Backend & Platforms</strong>
-          <div class="meter" style="--val: 80%"><span></span></div>
-          <div class="tags" style="margin-top: 10px;">
-            <span class="tag">Node.js</span><span class="tag">Express/FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">REST/GraphQL</span>
-          </div>
-        </div>
-        <div class="skill">
-          <strong>DevOps & Workflow</strong>
-          <div class="meter" style="--val: 70%"><span></span></div>
-          <div class="tags" style="margin-top: 10px;">
-            <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Git & Hooks</span><span class="tag">Linux Shell</span>
+
+        <div class="bento-card span-6">
+          <div class="kicker">External Directories</div>
+          <h2 style="font-size:22px; font-weight:800; margin-bottom:14px;">Social Signatures</h2>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">Access direct registries, code pipelines, and real-time professional progress tracks.</p>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn" href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">GitHub Directory</a>
+            <a class="btn" href="https://www.linkedin.com/in/harsha-anand-raj-pammi-561370374" target="_blank" rel="noopener noreferrer">LinkedIn Network</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="certifications">
-      <h2 class="section-title">Professional Development</h2>
-      <p class="section-subtitle">In-progress learning steps and verified certifications.</p>
-      <div class="cards">
-        <article class="panel" style="grid-column: span 12; width: 100%;">
-          <div class="badge">Credly</div>
-          <h3 style="margin: 8px 0;">Python 101 With IBM</h3>
-          <p style="margin: 0 0 14px; font-size: 14px; color: var(--muted);">Verified foundational comprehension of data structures, core algorithms, and practical operations within Python-based platforms.</p>
-          <p style="margin: 0;"><a href="https://www.credly.com/badges/16bce584-ec62-4df5-8c1c-8c276be5ea5f/linked_in?t=t94r7o" target="_blank" rel="noopener noreferrer">Verify Credential Link →</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2 class="section-title">Let’s Connect</h2>
-      <p class="section-subtitle">Feel free to reach out with engineering opportunities or collaborative prospects.</p>
-      <div class="contact">
-        <div class="panel">
-          <h3>Professional Links</h3>
-          <p style="font-size: 14px; margin-bottom: 20px; color: var(--muted);">Direct portals to active work registries, continuous records, and conversational lines.</p>
-          <div class="links">
-            <a href="mailto:harsha.pammi@outlook.com">Send Email</a>
-            <a href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-            <a href="https://www.linkedin.com/in/harsha-anand-raj-pammi-561370374" target="_blank" rel="noopener noreferrer">LinkedIn Network</a>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Work Availability</h3>
-          <p style="font-size: 14px; color: var(--muted); margin-bottom: 16px;">Currently open to technical full-time pathways, cloud integrations, and remote/hybrid engagements.</p>
-          <div class="tags">
-            <span class="tag" style="background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(16,185,129,.18)); border-color: rgba(34,197,94,.3);">Open to Offers</span>
-            <span class="tag">Remote-ready</span>
-            <span class="tag">Hybrid</span>
-          </div>
-        </div>
-      </div>
-    </section>
-    
     <footer>
-      <div>© <span id="year"></span> Harsha Anand Raj Pammi. Handcrafted with semantic structure and CSS styling layers.</div>
+      <div>© <span id="year"></span> Harsha Anand Raj Pammi. Built with semantic HTML, CSS theme tokens, and dynamic integrations.</div>
     </footer>
   </main>
 
   <script>
-    // System Year Auto-fill
+    // Autofill Footer Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // IntersectionObserver scroll entry animation
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
+    /* Dual-Theme System Engine */
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-btn');
+    const themeIcon = document.getElementById('theme-icon');
 
-    document.querySelectorAll('.hero-card, .avatar, .card, .skill, .panel').forEach(el => observer.observe(el));
+    // Sun / Moon SVG Path configurations
+    const sunPath = "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z";
+    const moonPath = "M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z";
 
-    // Desktop mouse movement hover spotlight effect configuration
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      themeIcon.querySelector('path').setAttribute('d', theme === 'dark' ? sunPath : moonPath);
+    }
+
+    // Set initial system scheme
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    setTheme(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    /* Mouse position tracker spotlight interaction */
     document.addEventListener('mousemove', (e) => {
-      const cards = document.querySelectorAll('.card');
+      const cards = document.querySelectorAll('.bento-card');
       cards.forEach(card => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -567,106 +564,930 @@
       });
     });
 
-    // Subtle parallax shift on page scroll
-    const bg = document.querySelector('.bg-art');
-    let scrollRafId = null;
-    function applyParallax() {
-      if (scrollRafId) return;
-      scrollRafId = requestAnimationFrame(() => {
-        const y = window.scrollY || window.pageYOffset;
-        const offset = Math.min(10, y * 0.03);
-        if (bg) bg.style.transform = `translate3d(0, ${-offset}px, 0)`;
-        scrollRafId = null;
-      });
-    }
-    window.addEventListener('scroll', applyParallax, { passive: true });
-
-    // Drawer Tray Toggle controls
-    const tray = document.getElementById('side-tray');
-    const trayOverlay = document.getElementById('tray-overlay');
-    
-    function openTray(){
-      tray.classList.add('open');
-      tray.setAttribute('aria-hidden', 'false');
-      trayOverlay.classList.add('show');
-      trayOverlay.hidden = false;
-      document.querySelectorAll('.tray-toggle').forEach(b => b.setAttribute('aria-expanded', 'true'));
-    }
-    
-    function closeTray(){
-      tray.classList.remove('open');
-      tray.setAttribute('aria-hidden', 'true');
-      trayOverlay.classList.remove('show');
-      setTimeout(() => { trayOverlay.hidden = true; }, 250);
-      document.querySelectorAll('.tray-toggle').forEach(b => b.setAttribute('aria-expanded', 'false'));
-    }
-    
-    document.querySelectorAll('.tray-toggle').forEach(btn => btn.addEventListener('click', () => {
-      const isOpen = tray.classList.contains('open');
-      isOpen ? closeTray() : openTray();
-    }));
-    
-    trayOverlay.addEventListener('click', closeTray);
-    window.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeTray(); });
-    document.querySelectorAll('.tray a').forEach(a => a.addEventListener('click', closeTray));
-
-    // Dynamic GitHub Repositories Integration
-    async function fetchGitHubRepos() {
-      const username = 'Tronnnnnnnnnn';
-      const statusBadge = document.getElementById('repo-status');
-      const gridContainer = document.getElementById('projects-grid');
-      
-      try {
-        const res = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`);
-        if (!res.ok) throw new Error('API Rate Limited or Server Offline');
-        
-        const repos = await res.json();
-        const nonForks = repos.filter(repo => !repo.fork).slice(0, 4);
-        
-        if (nonForks.length > 0) {
-          gridContainer.innerHTML = ''; // Clear fallback projects once the call resolves successfully
-          
-          nonForks.forEach(repo => {
-            const cardEl = document.createElement('article');
-            cardEl.className = 'card reveal';
-            
-            // Format programming language display name
-            const lang = repo.language || 'Documentation';
-            
-            cardEl.innerHTML = `
-              <div style="display:flex; align-items:center; width:100%;">
-                <div class="badge">Repository</div>
-                ${repo.stargazers_count > 0 ? `
-                  <div class="stars-badge">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:text-bottom;">
-                      <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                    </svg>
-                    <span>${repo.stargazers_count}</span>
-                  </div>
-                ` : ''}
-              </div>
-              <h3>${repo.name}</h3>
-              <p>${repo.description || 'No description provided yet.'}</p>
-              <div class="tags" style="margin-bottom: 14px;">
-                <span class="tag">${lang}</span>
-              </div>
-              <p><a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">View Project Source →</a></p>
-            `;
-            gridContainer.appendChild(cardEl);
-          });
-          
-          statusBadge.textContent = 'Live GitHub Feed';
-          statusBadge.style.color = 'var(--success)';
-          statusBadge.style.background = 'rgba(34, 197, 94, 0.1)';
+    /* Skills loading bar animation observer */
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target.querySelector('.skill-bar-inner');
+          if (bar) {
+            const val = bar.getAttribute('data-val');
+            bar.style.transform = `scaleX(${parseFloat(val)/100})`;
+          }
+          skillObserver.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.skill-badge').forEach(el => skillObserver.observe(el));
+
+    /* Email Address Copy-To-Clipboard Action Widget */
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyTip = document.getElementById('copy-tip');
+    const emailStr = document.getElementById('email-address').textContent;
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(emailStr).then(() => {
+        copyTip.classList.add('show');
+        setTimeout(() => copyTip.classList.remove('show'), 1500);
+      });
+    });
+    copyBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        copyBtn.click();
+      }
+    });
+
+    /* Live Dynamic GitHub Repository Hydration & Filter Engine */
+    let fetchedRepos = [];
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    const langColors = {
+      TypeScript: '#3178c6',
+      JavaScript: '#f1e05a',
+      Python: '#3572A5',
+      HTML: '#e34c26',
+      CSS: '#563d7c'
+    };
+
+    const container = document.getElementById('projects-container');
+    const searchInput = document.getElementById('repo-search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    // Fetch and filter repos
+    async function loadRepos() {
+      try {
+        const res = await fetch('https://api.github.com/users/Tronnnnnnnnnn/repos?sort=updated&per_page=15');
+        if (!res.ok) throw new Error('Failed to resolve API stream');
+        
+        const rawData = await res.json();
+        // Exclude profile metadata/readme repository and fork repos
+        fetchedRepos = rawData.filter(repo => !repo.fork && repo.name.toLowerCase() !== 'tronnnnnnnnnn');
+        
+        renderRepos();
       } catch (err) {
-        console.warn('Utilizing local static backups:', err.message);
-        // Fallbacks remain untouched inside the DOM
+        console.warn('Fallback static repos configured:', err.message);
+        renderFallbackRepos();
       }
     }
+
+    function renderRepos() {
+      container.innerHTML = '';
+      
+      const filtered = fetchedRepos.filter(repo => {
+        const matchesLang = currentFilter === 'all' || (repo.language && repo.language.toLowerCase() === currentFilter.toLowerCase());
+        const matchesSearch = repo.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              (repo.description && repo.description.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchesLang && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: span 12; text-align: center; padding: 40px; color: var(--text-muted);">
+            No matching repositories discovered.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(repo => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        
+        const lang = repo.language || 'Config';
+        const color = langColors[lang] || '#a5a7b7';
+        
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="tag" style="border-color:${color};"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:${color}; margin-right:6px;" aria-hidden="true"></span>${lang}</span>
+            ${repo.stargazers_count > 0 ? `
+              <span style="font-size:12px; color:#f59e0b; display:inline-flex; align-items:center; gap:4px;">
+                ★ ${repo.stargazers_count}
+              </span>
+            ` : ''}
+          </div>
+          <h3>${repo.name}</h3>
+          <p>${repo.description || 'Continuous development utility module and active repository source.'}</p>
+          <a class="proj-link" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">Source Code →</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderFallbackRepos() {
+      // Fallback content in case of rate limit blockages
+      fetchedRepos = [
+        { name: 'project-one', description: 'Declarative toolkit for building modular data pipelines.', language: 'TypeScript', html_url: 'https://github.com/Tronnnnnnnnnn/project-one', stargazers_count: 3 },
+        { name: 'ui-labs', description: 'Modular accessible components and theme primitives.', language: 'JavaScript', html_url: 'https://github.com/Tronnnnnnnnnn/ui-labs', stargazers_count: 0 },
+        { name: 'infra-scripts', description: 'Declarative automated scripts for fast server setups.', language: 'TypeScript', html_url: 'https://github.com/Tronnnnnnnnnn/infra-scripts', stargazers_count: 1 },
+        { name: 'ml-playground', description: 'Experimental integrations exploring basic ML setups.', language: 'Python', html_url: 'https://github.com/Tronnnnnnnnnn/ml-playground', stargazers_count: 0 }
+      ];
+      renderRepos();
+    }
+
+    // Input Search event listener
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderRepos();
+    });
+
+    // Tag filtering event listener
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderRepos();
+      });
+    });
+
+    // Load active repos instantly
+    loadRepos();
+
+    /* Interactive Developer Command Terminal Widget Engine */
+    const termInput = document.getElementById('term-input');
+    const termBody = document.getElementById('term-body');
+
+    const commands = {
+      help: 'Available options: "about", "skills", "contact", "clear"',
+      about: 'Harsha Anand Raj Pammi - Software Engineer focus on scalable backend pipelines.',
+      skills: 'TypeScript, Node.js, React, Next.js, PostgreSQL, Docker, Shell Automation',
+      contact: 'Connect via email at: harsha.pammi@outlook.com',
+      clear: 'clear'
+    };
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const query = termInput.value.trim().toLowerCase();
+        if (!query) return;
+
+        // User Input Display Line
+        const userLine = document.createElement('div');
+        userLine.className = 'terminal-line';
+        userLine.innerHTML = `<span class="terminal-prompt">&gt;</span><span class="terminal-output">${termInput.value}</span>`;
+        termBody.appendChild(userLine);
+
+        // System Processing Output Line
+        if (query === 'clear') {
+          termBody.innerHTML = '';
+        } else {
+          const responseLine = document.createElement('div');
+          responseLine.className = 'terminal-line';
+          const output = commands[query] || `Command not found: "${query}". Type "help".`;
+          responseLine.innerHTML = `<span style="color:#a855f7;">sys:</span><span class="terminal-output"> ${output}</span>`;
+          termBody.appendChild(responseLine);
+        }
+
+        termInput.value = '';
+        termBody.scrollTop = termBody.scrollHeight;
+      }
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harsha Anand Raj Pammi | Portfolio</title>
+  <meta name="description" content="Portfolio showcasing open-source projects, engineering skills, and contact information for Harsha Anand Raj Pammi." />
+  
+  <!-- Open Graph / Social Media Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Harsha Anand Raj Pammi | Portfolio" />
+  <meta property="og:description" content="Full-stack engineer portfolio showcasing projects, modern development skills, and contact information." />
+  <meta property="og:image" content="https://github.com/Tronnnnnnnnnn.png" />
+  
+  <!-- Twitter Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Harsha Anand Raj Pammi | Portfolio" />
+  <meta name="twitter:description" content="Full-stack engineer portfolio showcasing projects and modern development skills." />
+  <meta name="twitter:image" content="https://github.com/Tronnnnnnnnnn.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* CSS CSS Variable tokens for Dual-Theme Setup */
+    :root[data-theme="dark"] {
+      --bg: #050409;
+      --bg-gradient: linear-gradient(180deg, #050409 0%, #0d0a1b 100%);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --card-bg: rgba(17, 12, 33, 0.45);
+      --card-stroke: rgba(255, 255, 255, 0.08);
+      --card-hover-stroke: rgba(168, 85, 247, 0.4);
+      --accent: #a855f7;
+      --accent-light: #c084fc;
+      --accent-secondary: #06b6d4;
+      --accent-glow: rgba(168, 85, 247, 0.15);
+      --input-bg: rgba(255, 255, 255, 0.03);
+      --terminal-bg: #0a0814;
+      --kbd-bg: rgba(255, 255, 255, 0.1);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-gradient: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-stroke: rgba(15, 23, 42, 0.08);
+      --card-hover-stroke: rgba(139, 92, 246, 0.5);
+      --accent: #7c3aed;
+      --accent-light: #8b5cf6;
+      --accent-secondary: #0891b2;
+      --accent-glow: rgba(124, 58, 237, 0.08);
+      --input-bg: rgba(15, 23, 42, 0.03);
+      --terminal-bg: #0f172a;
+      --kbd-bg: rgba(15, 23, 42, 0.08);
+    }
+
+    /* Core Styles & Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+      scroll-behavior: smooth;
+    }
+
+    /* Modern Background Aesthetic Grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image: radial-gradient(var(--card-stroke) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at 50% 50%, black 60%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 60%, transparent 100%);
+      opacity: 0.7;
+    }
+
+    /* Focus States for Improved Accessibility */
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Structural Header Nav Layout */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(var(--bg), 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-stroke);
+    }
+    .nav {
+      max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16px; }
+    .brand-logo {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
     
-    // Attempt dynamic hydration when document loads
-    window.addEventListener('DOMContentLoaded', fetchGitHubRepos);
+    .nav-controls { display: flex; align-items: center; gap: 14px; }
+    .menu { display: flex; gap: 8px; }
+    .menu a {
+      padding: 8px 14px; border-radius: 8px; color: var(--text-muted); font-size: 14px; font-weight: 500; transition: color 0.2s, background 0.2s;
+    }
+    .menu a:hover { color: var(--text); background: var(--input-bg); }
+    
+    /* Theme Toggle Switcher Button */
+    .theme-toggle {
+      background: none; border: 1px solid var(--card-stroke);
+      width: 38px; height: 38px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text); transition: background 0.2s, border-color 0.2s;
+    }
+    .theme-toggle:hover { background: var(--input-bg); border-color: var(--accent); }
+    .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* Bento Grid container rules */
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+    
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    
+    .bento-card {
+      grid-column: span 6;
+      background: var(--card-bg);
+      border: 1px solid var(--card-stroke);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .bento-card:hover {
+      border-color: var(--card-hover-stroke);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+    
+    /* Mouse spotlight hover element interaction */
+    .bento-card::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.04), transparent 80%);
+      transition: opacity 0.3s; z-index: 1;
+    }
+    .bento-card:hover::before { opacity: 1; }
+
+    /* Custom Responsive spans for bento layouts */
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+
+    /* Typography rules */
+    .kicker { color: var(--accent-light); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+    .main-title { font-size: 42px; font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 12px; }
+    .subtitle { color: var(--text-muted); font-size: 16px; margin-bottom: 24px; max-width: 580px; }
+    
+    /* Interactive Terminal Window Widget Styles */
+    .terminal-card {
+      background: var(--terminal-bg);
+      border: 1px solid var(--card-stroke);
+      border-radius: 14px;
+      overflow: hidden;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      display: flex;
+      flex-direction: column;
+      height: 280px;
+    }
+    .terminal-header {
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+    .terminal-title { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+    .terminal-body {
+      padding: 16px;
+      flex-grow: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .terminal-line { display: flex; gap: 8px; }
+    .terminal-prompt { color: #f472b6; font-weight: bold; }
+    .terminal-output { color: #e2e8f0; }
+    .terminal-input-row { display: flex; align-items: center; gap: 8px; }
+    .terminal-input {
+      background: none; border: none; color: #34d399; outline: none;
+      font-family: inherit; font-size: inherit; width: 100%;
+    }
+
+    /* Core Action buttons */
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 10px; font-weight: 600; font-size: 13px; border: 1px solid var(--card-stroke);
+      color: var(--text); background: var(--input-bg); transition: background 0.2s, border-color 0.2s;
+    }
+    .btn:hover { background: var(--card-bg); border-color: var(--accent); }
+    .btn.primary {
+      background: var(--accent); color: white; border: none;
+    }
+    .btn.primary:hover { background: var(--accent-light); }
+
+    /* Skills Grid layout inside bento cards */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
+    .skill-badge {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .skill-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; }
+    .skill-bar { height: 4px; background: rgba(255, 255, 255, 0.05); border-radius: 2px; overflow: hidden; }
+    .skill-bar-inner { height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1s ease-out; }
+
+    /* Interactive Live Projects Control Panels */
+    .filter-bar {
+      display: flex; gap: 10px; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .search-input {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      border-radius: 10px; padding: 8px 14px; color: var(--text); font-size: 13px;
+      width: 100%; max-width: 260px; outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    
+    .filter-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      color: var(--text-muted); padding: 6px 12px; border-radius: 8px; font-size: 12px;
+      cursor: pointer; font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent); color: white; border-color: var(--accent);
+    }
+
+    /* Live project card styling */
+    .project-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    }
+    .project-card {
+      grid-column: span 6;
+      background: var(--card-bg); border: 1px solid var(--card-stroke);
+      border-radius: 16px; padding: 22px; display: flex; flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover {
+      transform: translateY(-2px); border-color: var(--card-hover-stroke);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .project-card h3 { font-size: 17px; margin-bottom: 6px; font-weight: 700; letter-spacing: -0.2px; }
+    .project-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; flex-grow: 1; }
+    
+    .tags-container { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tag {
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
+      border: 1px solid var(--card-stroke); color: var(--text); background: var(--input-bg);
+    }
+    
+    /* Project Link styling */
+    .proj-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent-light); }
+    .proj-link:hover { color: var(--accent-secondary); }
+
+    /* Skeleton Loading states */
+    .skeleton-card {
+      grid-column: span 6; background: var(--card-bg); border: 1px solid var(--card-stroke);
+      border-radius: 16px; padding: 22px; height: 160px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .skeleton-line {
+      height: 12px; background: rgba(255,255,255,0.05); border-radius: 4px;
+      position: relative; overflow: hidden;
+    }
+    .skeleton-line::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%); animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+    /* Interactive Email Clip panel button */
+    .email-copier {
+      background: var(--input-bg); border: 1px solid var(--card-stroke);
+      border-radius: 10px; padding: 12px; display: flex; align-items: center;
+      justify-content: space-between; cursor: pointer; transition: background 0.2s; position: relative;
+    }
+    .email-copier:hover { background: rgba(255,255,255,0.04); }
+    .copy-tooltip {
+      position: absolute; bottom: -30px; right: 12px; font-size: 11px;
+      background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .copy-tooltip.show { opacity: 1; }
+
+    footer {
+      text-align: center; color: var(--text-muted); font-size: 13px;
+      padding: 40px 24px; border-top: 1px solid var(--card-stroke); margin-top: 60px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .bento-card, .span-8, .span-4 { grid-column: span 12; }
+      .project-card, .skeleton-card { grid-column: span 12; }
+    }
+    @media (max-width: 560px) {
+      .nav-controls .menu { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <span class="mono">Harsha Anand Raj Pammi</span>
+      </div>
+      <div class="nav-controls">
+        <div class="menu">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="theme-toggle" id="theme-btn" aria-label="Toggle Color Theme">
+          <svg id="theme-icon" viewBox="0 0 24 24">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Bento Grid Segment -->
+    <div class="bento-grid" id="about">
+      <!-- Intro Bento Card -->
+      <div class="bento-card span-8">
+        <div class="kicker">Systems & Application Engineering</div>
+        <h1 class="main-title">Harsha Anand Raj Pammi</h1>
+        <p class="subtitle">Full-stack software engineer designing modular application architectures, custom server microservices, and reactive data pipelines. Committed to type-safe systems and maintainable patterns.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">GitHub Link</a>
+          <a class="btn" href="#projects">Explore Repos</a>
+        </div>
+      </div>
+
+      <!-- Quick Interactive Developer Terminal Bento Card -->
+      <div class="bento-card span-4">
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+            <span class="terminal-title">guest@harsha-pammi:~</span>
+          </div>
+          <div class="terminal-body" id="term-body">
+            <div class="terminal-line">
+              <span class="terminal-output">Welcome. Type "help" to start.</span>
+            </div>
+          </div>
+          <div class="terminal-header" style="border-top:1px solid rgba(255,255,255,0.05); border-bottom:none;">
+            <span class="terminal-prompt">&gt;</span>
+            <input class="terminal-input" id="term-input" autocomplete="off" placeholder="Type here..." aria-label="Terminal Input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Tooling / Interactive Skills Bento Card -->
+      <div class="bento-card span-12" id="skills">
+        <div class="kicker">Core Proficiencies</div>
+        <h2 style="font-size:22px; font-weight:800; margin-bottom:20px;">Architecture & Framework Toolset</h2>
+        <div class="skills-grid">
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>TypeScript</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="85%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>React / Next.js</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="80%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>Node.js</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="80%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>PostgreSQL / SQL</span>
+              <span>75%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="75%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>Python & APIs</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="70%"></div></div>
+          </div>
+          <div class="skill-badge">
+            <div class="skill-header">
+              <span>Docker & CI/CD</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-bar-inner" data-val="70%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Open Source Projects Section -->
+    <section id="projects" style="margin-top:60px;">
+      <div style="margin-bottom:24px;">
+        <div class="kicker">Live Repository Feed</div>
+        <h2 style="font-size:24px; font-weight:800; margin-bottom:8px;">Open Source Integrations</h2>
+        <p style="color:var(--text-muted); font-size:14px;">Filtered directly from your active GitHub repositories via client-side endpoints.</p>
+      </div>
+
+      <!-- Live Search & Filtering Panels -->
+      <div class="filter-bar">
+        <div class="filter-tags" id="language-filters">
+          <button class="filter-btn active" data-filter="all">All Packages</button>
+          <button class="filter-btn" data-filter="TypeScript">TypeScript</button>
+          <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+          <button class="filter-btn" data-filter="Python">Python</button>
+        </div>
+        <input type="text" class="search-input" id="repo-search" placeholder="Search repository..." aria-label="Search repositories" />
+      </div>
+
+      <!-- Projects display grid -->
+      <div class="project-grid" id="projects-container">
+        <!-- Skeleton Loading Cards -->
+        <div class="skeleton-card">
+          <div class="skeleton-line" style="width: 40%"></div>
+          <div class="skeleton-line" style="width: 80%"></div>
+          <div class="skeleton-line" style="width: 60%"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-line" style="width: 30%"></div>
+          <div class="skeleton-line" style="width: 85%"></div>
+          <div class="skeleton-line" style="width: 50%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credential & Certifications section -->
+    <section id="certifications" style="margin-top:60px;">
+      <div class="bento-card span-12">
+        <div class="kicker">Verified Credentials</div>
+        <h2 style="font-size:20px; font-weight:800; margin-bottom:8px;">Python 101 with IBM</h2>
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">Comprehensive analysis covering core data flows, functions, logic loops, API operations, and functional scripting foundations using the Python ecosystem.</p>
+        <a class="btn" href="https://www.credly.com/badges/16bce584-ec62-4df5-8c1c-8c276be5ea5f/linked_in?t=t94r7o" target="_blank" rel="noopener noreferrer" style="align-self: flex-start;">Verify IBM Credential →</a>
+      </div>
+    </section>
+
+    <!-- Interactive Custom Contact & Copy Panels -->
+    <section id="contact" style="margin-top:60px;">
+      <div class="bento-grid">
+        <div class="bento-card span-6">
+          <div class="kicker">Get in Touch</div>
+          <h2 style="font-size:22px; font-weight:800; margin-bottom:14px;">Drop an Inquiry</h2>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">Open to discussing development setups, API architecture, full-stack systems engineering, or technical inquiries.</p>
+          
+          <!-- Click to copy email widget panel -->
+          <div class="email-copier" id="copy-email-btn" tabindex="0" role="button" aria-label="Copy Email Address to clipboard">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:var(--accent-light); font-weight:bold;">Copy Primary Email</div>
+              <div style="font-size:14px; font-weight:600; font-family:'Fira Code', monospace;" id="email-address">harsha.pammi@outlook.com</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="copy-tooltip" id="copy-tip">Copied!</span>
+          </div>
+        </div>
+
+        <div class="bento-card span-6">
+          <div class="kicker">External Directories</div>
+          <h2 style="font-size:22px; font-weight:800; margin-bottom:14px;">Social Signatures</h2>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">Access direct registries, code pipelines, and real-time professional progress tracks.</p>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn" href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">GitHub Directory</a>
+            <a class="btn" href="https://www.linkedin.com/in/harsha-anand-raj-pammi-561370374" target="_blank" rel="noopener noreferrer">LinkedIn Network</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Harsha Anand Raj Pammi. Built with semantic HTML, CSS theme tokens, and dynamic integrations.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Autofill Footer Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Dual-Theme System Engine */
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-btn');
+    const themeIcon = document.getElementById('theme-icon');
+
+    // Sun / Moon SVG Path configurations
+    const sunPath = "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z";
+    const moonPath = "M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z";
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      themeIcon.querySelector('path').setAttribute('d', theme === 'dark' ? sunPath : moonPath);
+    }
+
+    // Set initial system scheme
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    setTheme(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    /* Mouse position tracker spotlight interaction */
+    document.addEventListener('mousemove', (e) => {
+      const cards = document.querySelectorAll('.bento-card');
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    /* Skills loading bar animation observer */
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target.querySelector('.skill-bar-inner');
+          if (bar) {
+            const val = bar.getAttribute('data-val');
+            bar.style.transform = `scaleX(${parseFloat(val)/100})`;
+          }
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.skill-badge').forEach(el => skillObserver.observe(el));
+
+    /* Email Address Copy-To-Clipboard Action Widget */
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyTip = document.getElementById('copy-tip');
+    const emailStr = document.getElementById('email-address').textContent;
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(emailStr).then(() => {
+        copyTip.classList.add('show');
+        setTimeout(() => copyTip.classList.remove('show'), 1500);
+      });
+    });
+    copyBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        copyBtn.click();
+      }
+    });
+
+    /* Live Dynamic GitHub Repository Hydration & Filter Engine */
+    let fetchedRepos = [];
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    const langColors = {
+      TypeScript: '#3178c6',
+      JavaScript: '#f1e05a',
+      Python: '#3572A5',
+      HTML: '#e34c26',
+      CSS: '#563d7c'
+    };
+
+    const container = document.getElementById('projects-container');
+    const searchInput = document.getElementById('repo-search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    // Fetch and filter repos
+    async function loadRepos() {
+      try {
+        const res = await fetch('https://api.github.com/users/Tronnnnnnnnnn/repos?sort=updated&per_page=15');
+        if (!res.ok) throw new Error('Failed to resolve API stream');
+        
+        const rawData = await res.json();
+        // Exclude profile metadata/readme repository and fork repos
+        fetchedRepos = rawData.filter(repo => !repo.fork && repo.name.toLowerCase() !== 'tronnnnnnnnnn');
+        
+        renderRepos();
+      } catch (err) {
+        console.warn('Fallback static repos configured:', err.message);
+        renderFallbackRepos();
+      }
+    }
+
+    function renderRepos() {
+      container.innerHTML = '';
+      
+      const filtered = fetchedRepos.filter(repo => {
+        const matchesLang = currentFilter === 'all' || (repo.language && repo.language.toLowerCase() === currentFilter.toLowerCase());
+        const matchesSearch = repo.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              (repo.description && repo.description.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchesLang && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: span 12; text-align: center; padding: 40px; color: var(--text-muted);">
+            No matching repositories discovered.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(repo => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        
+        const lang = repo.language || 'Config';
+        const color = langColors[lang] || '#a5a7b7';
+        
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="tag" style="border-color:${color};"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:${color}; margin-right:6px;" aria-hidden="true"></span>${lang}</span>
+            ${repo.stargazers_count > 0 ? `
+              <span style="font-size:12px; color:#f59e0b; display:inline-flex; align-items:center; gap:4px;">
+                ★ ${repo.stargazers_count}
+              </span>
+            ` : ''}
+          </div>
+          <h3>${repo.name}</h3>
+          <p>${repo.description || 'Continuous development utility module and active repository source.'}</p>
+          <a class="proj-link" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">Source Code →</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderFallbackRepos() {
+      // Fallback content in case of rate limit blockages
+      fetchedRepos = [
+        { name: 'project-one', description: 'Declarative toolkit for building modular data pipelines.', language: 'TypeScript', html_url: 'https://github.com/Tronnnnnnnnnn/project-one', stargazers_count: 3 },
+        { name: 'ui-labs', description: 'Modular accessible components and theme primitives.', language: 'JavaScript', html_url: 'https://github.com/Tronnnnnnnnnn/ui-labs', stargazers_count: 0 },
+        { name: 'infra-scripts', description: 'Declarative automated scripts for fast server setups.', language: 'TypeScript', html_url: 'https://github.com/Tronnnnnnnnnn/infra-scripts', stargazers_count: 1 },
+        { name: 'ml-playground', description: 'Experimental integrations exploring basic ML setups.', language: 'Python', html_url: 'https://github.com/Tronnnnnnnnnn/ml-playground', stargazers_count: 0 }
+      ];
+      renderRepos();
+    }
+
+    // Input Search event listener
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderRepos();
+    });
+
+    // Tag filtering event listener
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderRepos();
+      });
+    });
+
+    // Load active repos instantly
+    loadRepos();
+
+    /* Interactive Developer Command Terminal Widget Engine */
+    const termInput = document.getElementById('term-input');
+    const termBody = document.getElementById('term-body');
+
+    const commands = {
+      help: 'Available options: "about", "skills", "contact", "clear"',
+      about: 'Harsha Anand Raj Pammi - Software Engineer focus on scalable backend pipelines.',
+      skills: 'TypeScript, Node.js, React, Next.js, PostgreSQL, Docker, Shell Automation',
+      contact: 'Connect via email at: harsha.pammi@outlook.com',
+      clear: 'clear'
+    };
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const query = termInput.value.trim().toLowerCase();
+        if (!query) return;
+
+        // User Input Display Line
+        const userLine = document.createElement('div');
+        userLine.className = 'terminal-line';
+        userLine.innerHTML = `<span class="terminal-prompt">&gt;</span><span class="terminal-output">${termInput.value}</span>`;
+        termBody.appendChild(userLine);
+
+        // System Processing Output Line
+        if (query === 'clear') {
+          termBody.innerHTML = '';
+        } else {
+          const responseLine = document.createElement('div');
+          responseLine.className = 'terminal-line';
+          const output = commands[query] || `Command not found: "${query}". Type "help".`;
+          responseLine.innerHTML = `<span style="color:#a855f7;">sys:</span><span class="terminal-output"> ${output}</span>`;
+          termBody.appendChild(responseLine);
+        }
+
+        termInput.value = '';
+        termBody.scrollTop = termBody.scrollHeight;
+      }
+    });
   </script>
 </body>
 </html>
