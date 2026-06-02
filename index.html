@@ -3,158 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Your Name | Git Portfolio</title>
-  <meta name="description" content="Portfolio showcasing projects, skills, and contact information." />
+  <title>Harsha Anand Raj Pammi | Portfolio</title>
+  <meta name="description" content="Portfolio showcasing open-source projects, engineering skills, and contact information for Harsha Anand Raj Pammi." />
+  
+  <!-- Open Graph / Social Media Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Harsha Anand Raj Pammi | Portfolio" />
+  <meta property="og:description" content="Full-stack engineer portfolio showcasing projects, modern development skills, and contact information." />
+  <meta property="og:image" content="https://github.com/Tronnnnnnnnnn.png" />
+  
+  <!-- Twitter Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Harsha Anand Raj Pammi | Portfolio" />
+  <meta name="twitter:description" content="Full-stack engineer portfolio showcasing projects and modern development skills." />
+  <meta name="twitter:image" content="https://github.com/Tronnnnnnnnnn.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
   <style>
     :root{
-      --bg: #0f0c24;
-      --bg-2: #1b1149;
+      --bg: #0c0a1c;
+      --bg-2: #160e3b;
       --accent: #8a2be2;
       --accent-2: #38bdf8;
       --accent-3: #22d3ee;
       --text: #f3f4f6;
-      --muted: #b6b8c6;
-      --card: rgba(255, 255, 255, 0.06);
-      --card-stroke: rgba(255, 255, 255, 0.12);
-      --glow: rgba(56, 189, 248, 0.25);
+      --muted: #a5a7b7;
+      --card: rgba(255, 255, 255, 0.05);
+      --card-stroke: rgba(255, 255, 255, 0.1);
+      --glow: rgba(56, 189, 248, 0.2);
       --danger: #ff6b6b;
       --success: #22c55e;
       --warning: #f59e0b;
-      --shadow: 0 10px 25px rgba(0,0,0,.3), 0 10px 40px rgba(56,189,248,.08);
+      --shadow: 0 10px 25px rgba(0,0,0,.35), 0 10px 40px rgba(56,189,248,.05);
       --radius: 16px;
       --radius-sm: 10px;
       --radius-lg: 26px;
-      --grad-1: radial-gradient(1200px 800px at 10% -10%, rgba(138, 43, 226, .18), transparent 50%),
-                radial-gradient(1200px 800px at 110% 10%, rgba(34, 211, 238, .14), transparent 50%),
-                radial-gradient(800px 600px at 50% 110%, rgba(56, 189, 248, .10), transparent 40%);
+      --grad-1: radial-gradient(1200px 800px at 10% -10%, rgba(138, 43, 226, .15), transparent 50%),
+                radial-gradient(1200px 800px at 110% 10%, rgba(34, 211, 238, .12), transparent 50%),
+                radial-gradient(800px 600px at 50% 110%, rgba(56, 189, 248, .08), transparent 40%);
     }
     *{box-sizing:border-box}
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       letter-spacing: 0.2px;
+      scroll-behavior: smooth;
     }
+    
+    /* Background grid and ambient lights */
     .bg-art {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background: var(--grad-1);
-      filter: saturate(110%) blur(0.2px);
       z-index: -1;
       transform: translateZ(0);
       will-change: transform, opacity;
-      animation: bgFloat 18s ease-in-out infinite alternate;
+      animation: bgFloat 20s ease-in-out infinite alternate;
+    }
+    .bg-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.35;
     }
     @keyframes bgFloat {
-      0% { transform: translate3d(0,0,0) scale(1); opacity: 1; }
-      100% { transform: translate3d(0,-12px,0) scale(1.02); opacity: 0.98; }
+      0% { transform: translate3d(0,0,0) scale(1); }
+      100% { transform: translate3d(0,-8px,0) scale(1.01); }
     }
+    
     a { color: var(--accent-2); text-decoration: none; transition: color .25s ease; }
     a:hover { color: var(--accent-3); }
+    
     header {
       position: sticky; top: 0; z-index: 10;
-      background: linear-gradient(to bottom, rgba(15,12,36,0.9), rgba(15,12,36,0.2));
-      backdrop-filter: blur(10px);
+      background: rgba(12, 10, 28, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--card-stroke);
-      transition: background .3s ease, border-color .3s ease;
+      transition: background .3s ease;
     }
     .nav {
-      max-width: 1100px; margin: 0 auto; padding: 18px 20px;
+      max-width: 1100px; margin: 0 auto; padding: 16px 20px;
       display: flex; align-items: center; justify-content: space-between;
     }
     .brand {
-      display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.6px;
+      display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.4px;
     }
     .brand .logo {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 32px; height: 32px; border-radius: 8px;
       background: conic-gradient(from 220deg at 50% 50%, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
-      box-shadow: 0 0 0 3px rgba(138,43,226,.22), 0 8px 24px var(--glow);
+      box-shadow: 0 0 0 3px rgba(138,43,226,.18), 0 8px 24px var(--glow);
       border: 1px solid var(--card-stroke);
-      transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+      transition: transform .4s cubic-bezier(.2,.8,.2,1);
     }
-    .brand:hover .logo { transform: rotate(8deg) scale(1.05); box-shadow: 0 0 0 6px rgba(138,43,226,.18), 0 10px 28px var(--glow); }
-    .menu { display: flex; gap: 16px; }
+    .brand:hover .logo { transform: rotate(10deg) scale(1.05); }
+    
+    .menu { display: flex; gap: 12px; }
     .menu a {
-      padding: 8px 12px; border-radius: 10px; color: var(--muted); font-weight: 600; transition: background .25s ease, color .25s ease, transform .2s ease;
+      padding: 8px 14px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 600; transition: background .25s ease, color .25s ease;
     }
-    .menu a:hover { background: var(--card); color: var(--text); transform: translateY(-1px); }
+    .menu a:hover { background: var(--card); color: var(--text); }
 
     .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+    
+    /* Hero section styling */
     .hero {
-      padding: 64px 0 30px;
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
+      padding: 50px 0 30px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center;
     }
     .hero-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
       border: 1px solid var(--card-stroke);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 36px;
       box-shadow: var(--shadow);
       position: relative; overflow: hidden;
       isolation: isolate;
-      transform: translateY(8px);
-      opacity: .001;
-      will-change: transform, opacity;
+      transform: translateY(12px);
+      opacity: 0;
       transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease;
     }
     .hero-card.reveal { transform: translateY(0); opacity: 1; }
     .hero-card::after {
       content: ""; position: absolute; inset: -2px;
-      background: radial-gradient(600px 250px at -10% 0%, rgba(138,43,226,.15), transparent 40%),
-                  radial-gradient(600px 220px at 110% 10%, rgba(56,189,248,.15), transparent 40%);
+      background: radial-gradient(600px 250px at -10% 0%, rgba(138,43,226,.12), transparent 45%),
+                  radial-gradient(600px 220px at 110% 10%, rgba(56,189,248,.12), transparent 45%);
       z-index: -1;
     }
-    .kicker { color: var(--accent-3); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
-    h1 { margin: 10px 0 8px; font-size: 44px; line-height: 1.1; letter-spacing: 0.4px; }
-    .subtitle { color: var(--muted); font-size: 18px; margin-bottom: 18px; }
-    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    .kicker { color: var(--accent-3); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; }
+    h1 { margin: 12px 0 8px; font-size: 46px; line-height: 1.15; letter-spacing: -0.5px; }
+    .subtitle { color: var(--muted); font-size: 18px; margin-bottom: 24px; max-width: 580px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    
     .btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px;
-      border-radius: 12px; font-weight: 700; letter-spacing: .3px; border: 1px solid var(--card-stroke);
-      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+      display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px;
+      border-radius: 12px; font-weight: 600; font-size: 14px; border: 1px solid var(--card-stroke);
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
       transition: transform .2s ease, box-shadow .25s ease, filter .25s ease;
     }
     .btn.primary {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
       color: white;
+      border: none;
     }
     .btn.ghost {
-      background: rgba(255,255,255,.04);
+      background: rgba(255,255,255,.03);
       color: var(--text);
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.35); filter: saturate(110%); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.3); filter: brightness(1.1); }
+    
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 10px; border-radius: 999px; font-size: 12px; color: var(--muted);
-      background: rgba(255,255,255,.05); border: 1px solid var(--card-stroke);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--muted);
+      background: rgba(255,255,255,.04); border: 1px solid var(--card-stroke);
     }
+    
     .avatar {
-      background: linear-gradient(145deg, rgba(138,43,226,.15), rgba(34,211,238,.12));
+      background: linear-gradient(145deg, rgba(138,43,226,.08), rgba(34,211,238,.06));
       border: 1px solid var(--card-stroke);
       border-radius: var(--radius-lg);
-      padding: 24px; display: grid; place-items: center; min-height: 260px;
+      padding: 30px; display: grid; place-items: center; min-height: 280px;
       box-shadow: var(--shadow);
-      transform: translateY(8px);
-      opacity: .001;
-      will-change: transform, opacity, transform;
+      transform: translateY(12px);
+      opacity: 0;
       transition: transform .7s cubic-bezier(.2,.8,.2,1) .08s, opacity .7s ease .08s;
     }
     .avatar.reveal { transform: translateY(0); opacity: 1; }
     .avatar .circle {
-      width: 160px; height: 160px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.2), rgba(255,255,255,.08) 40%, rgba(255,255,255,0) 60%),
+      width: 170px; height: 170px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.15), rgba(255,255,255,.03) 50%),
                   conic-gradient(from 210deg, var(--accent-2), var(--accent), var(--accent-3), var(--accent-2));
-      border: 2px solid rgba(255,255,255,.35);
+      border: 2px solid rgba(255,255,255,.2);
       box-shadow: 0 10px 30px var(--glow);
       transform: translateZ(0);
-      animation: pulse 6s ease-in-out infinite alternate;
+      animation: pulse 7s ease-in-out infinite alternate;
       overflow: hidden;
       position: relative;
     }
@@ -165,113 +196,141 @@
       object-fit: cover;
       display: block;
     }
-    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.04); } }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.03); } }
 
-    section { margin-top: 56px; }
-    .section-title { font-size: 22px; font-weight: 800; letter-spacing: .4px; margin-bottom: 12px; }
-    .section-subtitle { color: var(--muted); margin-bottom: 20px; }
+    section { margin-top: 64px; }
+    .section-title { font-size: 24px; font-weight: 800; letter-spacing: -0.2px; margin-bottom: 8px; }
+    .section-subtitle { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
 
+    /* Cards & Project Grid */
     .cards {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
+      gap: 20px;
     }
     .card {
       grid-column: span 6;
       background: var(--card);
       border: 1px solid var(--card-stroke);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 24px;
       box-shadow: var(--shadow);
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .6s ease;
-      transform: translateY(10px);
-      opacity: .001;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s cubic-bezier(.25,.8,.25,1), border-color .25s ease, box-shadow .25s ease, opacity .6s ease;
+      transform: translateY(15px);
+      opacity: 0;
     }
     .card.reveal { transform: translateY(0); opacity: 1; }
     .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56,189,248,.5);
-      box-shadow: 0 16px 34px rgba(56,189,248,.13);
+      transform: translateY(-4px);
+      border-color: rgba(56,189,248,.4);
+      box-shadow: 0 16px 36px rgba(56,189,248,.08), var(--shadow);
     }
-    .card h3 { margin: 8px 0 6px; font-size: 18px; }
-    .card p { margin: 0 0 10px; color: var(--muted); }
+    
+    /* Interactive Card Mouse Spotlight Track effect */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.06), transparent 80%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.30s;
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card h3 { margin: 12px 0 8px; font-size: 19px; letter-spacing: -0.1px; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    
     .tags { display: flex; gap: 8px; flex-wrap: wrap; }
     .tag {
-      font-size: 12px; padding: 6px 10px; border-radius: 999px;
-      background: linear-gradient(135deg, rgba(138,43,226,.22), rgba(34,211,238,.22));
-      border: 1px solid rgba(255,255,255,.18); color: #e7e9ff;
-      transition: transform .2s ease, filter .2s ease;
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1); color: #e2e8f0;
+      transition: transform .2s ease, background .2s ease;
     }
-    .tag:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .tag:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.1); }
 
     .skills {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
     }
     .skill {
       background: var(--card); border: 1px solid var(--card-stroke);
-      border-radius: var(--radius-sm); padding: 14px;
-      transform: translateY(10px);
-      opacity: .001;
+      border-radius: var(--radius-sm); padding: 20px;
+      transform: translateY(15px);
+      opacity: 0;
       transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
     }
     .skill.reveal { transform: translateY(0); opacity: 1; }
     .meter {
-      position: relative; height: 10px; background: rgba(255,255,255,.08);
-      border: 1px solid var(--card-stroke); border-radius: 999px; overflow: hidden; margin-top: 8px;
+      position: relative; height: 8px; background: rgba(255,255,255,.05);
+      border: 1px solid var(--card-stroke); border-radius: 999px; overflow: hidden; margin: 12px 0;
     }
     .meter span {
       position: absolute; inset: 0; width: var(--val, 60%);
       background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
-      box-shadow: inset 0 0 8px rgba(34,211,238,.5);
-      transform: translateX(-8%);
-      animation: fill 1.8s cubic-bezier(.2,.8,.2,1) forwards;
-      animation-delay: .25s;
+      box-shadow: inset 0 0 6px rgba(34,211,238,.4);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: fill 1.6s cubic-bezier(.25,.8,.25,1) forwards;
+      animation-delay: .2s;
     }
-    @keyframes fill { from { width: 0; } to { width: var(--val, 60%); } }
+    @keyframes fill { to { transform: scaleX(1); } }
 
     .contact {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px;
     }
     .panel {
       background: var(--card); border: 1px solid var(--card-stroke);
-      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
-      transform: translateY(10px); opacity: .001; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      transform: translateY(15px); opacity: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
     }
     .panel.reveal { transform: translateY(0); opacity: 1; }
     .contact .links { display: flex; gap: 12px; flex-wrap: wrap; }
     .contact .links a {
-      border: 1px solid var(--card-stroke); padding: 10px 12px; border-radius: 12px;
-      background: rgba(255,255,255,.04); color: var(--text); font-weight: 600; transition: transform .2s ease, border-color .25s ease;
+      border: 1px solid var(--card-stroke); padding: 10px 16px; border-radius: 10px;
+      background: rgba(255,255,255,.02); color: var(--text); font-size: 14px; font-weight: 600; transition: transform .2s ease, border-color .25s ease, background .25s ease;
     }
-    .contact .links a:hover { border-color: rgba(56,189,248,.5); transform: translateY(-1px); }
+    .contact .links a:hover { border-color: rgba(56,189,248,.4); background: rgba(255,255,255,.06); transform: translateY(-1px); }
 
     footer {
-      margin-top: 56px; padding: 28px 20px; text-align: center;
-      color: var(--muted);
+      margin-top: 80px; padding: 32px 20px; text-align: center;
+      border-top: 1px solid var(--card-stroke);
+      color: var(--muted); font-size: 14px;
     }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
 
-    /* Collapsible side tray */
-    .tray-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition: opacity .3s ease; z-index: 30; }
+    /* Collapsible side tray drawer */
+    .tray-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.6); opacity:0; pointer-events:none; transition: opacity .3s ease; z-index: 30; }
     .tray-overlay.show{ opacity:1; pointer-events:auto; }
-    .tray{ position:fixed; top:0; right:0; height:100vh; width:min(90vw, 340px); background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)); border-left:1px solid var(--card-stroke); box-shadow: -10px 0 30px rgba(0,0,0,.35); transform: translateX(110%); transition: transform .35s cubic-bezier(.2,.8,.2,1); z-index:31; backdrop-filter: blur(10px); }
-    .tray.open{ transform: translateX(0); }
-    .tray-header{ display:flex; align-items:center; justify-content: space-between; padding:16px; border-bottom:1px solid var(--card-stroke); }
-    .tray-body{ padding:16px; display:flex; flex-direction:column; gap:10px; }
-    .tray a{ color: var(--text); }
-    .tray a:hover{ color: var(--accent-3); }
-    .tray-toggle{ margin-left:8px; border:1px solid var(--card-stroke); background: rgba(255,255,255,.04); color: var(--text); border-radius: 10px; padding:8px 10px; font-weight:700; cursor:pointer; transition: transform .2s ease, border-color .25s ease, background .25s ease; }
-    .tray-toggle:hover{ transform: translateY(-1px); border-color: rgba(56,189,248,.5); }
+    .tray{ position:fixed; top:0; right:0; height:100vh; width:min(85vw, 320px); background:linear-gradient(180deg, rgba(15,12,36,0.98), rgba(27,17,73,0.98)); border-left:1px solid var(--card-stroke); box-shadow: -10px 0 30px rgba(0,0,0,.4); transform: translateX(105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); z-index:31; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); visibility: hidden; }
+    .tray.open{ transform: translateX(0); visibility: visible; }
+    .tray-header{ display:flex; align-items:center; justify-content: space-between; padding:20px; border-bottom:1px solid var(--card-stroke); }
+    .tray-body{ padding:20px; display:flex; flex-direction:column; gap:12px; }
+    .tray a{ color: var(--text); font-weight: 600; padding: 10px 14px; border-radius: 8px; transition: background 0.25s ease; }
+    .tray a:hover{ color: var(--accent-3); background: rgba(255, 255, 255, 0.04); }
+    .tray-toggle{ margin-left:8px; border:1px solid var(--card-stroke); background: rgba(255,255,255,.03); color: var(--text); border-radius: 8px; padding:8px 12px; font-weight:700; font-size: 13px; cursor:pointer; transition: transform .2s ease, border-color .25s ease, background .25s ease; }
+    .tray-toggle:hover{ transform: translateY(-1px); border-color: rgba(56,189,248,.4); }
+
+    /* Star counter badge style */
+    .stars-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 12px;
+      color: var(--warning); background: rgba(245, 158, 11, 0.1);
+      padding: 2px 8px; border-radius: 999px; margin-left: auto;
+    }
 
     @media (max-width: 980px){
-      .hero { grid-template-columns: 1fr; }
-      .avatar { min-height: 200px; }
+      .hero { grid-template-columns: 1fr; gap: 40px; }
+      .avatar { min-height: 220px; order: -1; }
       .cards .card { grid-column: span 12; }
       .skills { grid-template-columns: 1fr 1fr; }
       .contact { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px){
-      h1 { font-size: 34px; }
+      h1 { font-size: 36px; }
       .menu { display: none; }
       .skills { grid-template-columns: 1fr; }
     }
@@ -312,166 +371,179 @@
   </aside>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" id="about">
       <div class="hero-card">
-        <div class="badge">Open Source • Clean Code • Impact</div>
-        <h1>Hi, I’m Your Name</h1>
-        <p class="subtitle">Full-stack engineer building resilient, delightful experiences. I craft type-safe APIs, accessible UIs, and high-performance systems, with a strong focus on DX and maintainability.</p>
+        <div class="badge">Open Source • Clean Code • Architecture</div>
+        <h1>Hi, I’m Harsha Anand Raj Pammi</h1>
+        <p class="subtitle">Full-stack software engineer building highly scalable web systems. Focused on crafting robust backends, type-safe APIs, responsive and accessible client UIs, and automated delivery pipelines.</p>
         <div class="cta-row">
-          <a class="btn primary" href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener">View GitHub Profile</a>
+          <a class="btn primary" href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
           <a class="btn ghost" href="#projects">Explore Projects</a>
         </div>
       </div>
       <div class="avatar">
-        <div class="circle" role="img" aria-label="Profile image">
-          <img class="photo" src="file:///C:/Users/Harsha Anand Raj P/.qodo/git-portfolio/C54CF9E2-0254-40FE-8237-C5982CF77381" alt="Profile photo" />
+        <div class="circle" role="img" aria-label="Profile image of Harsha Anand Raj Pammi">
+          <img class="photo" src="https://github.com/Tronnnnnnnnnn.png" alt="Harsha Anand Raj Pammi's profile photo" />
         </div>
       </div>
     </section>
 
-    <section id="about">
-      <h2 class="section-title">About</h2>
-      <p class="section-subtitle">Developer with a passion for open source, thoughtful abstractions, and shipping reliable features fast.</p>
+    <section>
+      <h2 class="section-title">What I Do</h2>
+      <p class="section-subtitle">A collection of patterns and systems design frameworks I focus on daily.</p>
       <div class="cards">
         <article class="card" style="grid-column: span 12;">
-          <h3>What I Do</h3>
-          <p>I design and build modern applications with robust architecture patterns, writing clear documentation and tests. My current stack includes TypeScript, React, Node.js, and cloud-native tooling.</p>
+          <h3>Development Philosophy</h3>
+          <p>I design modern web platforms centered around maintainability, clean abstractions, and test-driven standards. My day-to-day workflow addresses microservices engineering, server state caching, and continuous automation.</p>
           <div class="tags">
             <span class="tag">TypeScript</span>
             <span class="tag">React</span>
-            <span class="tag">Node</span>
-            <span class="tag">GraphQL/REST</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">Cloud</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">GraphQL & REST</span>
+            <span class="tag">CI/CD Automation</span>
+            <span class="tag">System Design</span>
           </div>
         </article>
       </div>
     </section>
 
     <section id="projects">
-      <h2 class="section-title">Projects</h2>
-      <p class="section-subtitle">A selection of open-source work and experiments.</p>
-      <div class="cards">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom: 24px;">
+        <div>
+          <h2 class="section-title" style="margin-bottom:6px;">Featured Work</h2>
+          <p class="section-subtitle" style="margin-bottom:0;">Showcasing active open-source contributions and development experiments.</p>
+        </div>
+        <div class="badge" id="repo-status">Displaying Local Backups</div>
+      </div>
+      
+      <div class="cards" id="projects-grid">
+        <!-- Static Fallback Content (Will remain if GitHub API is offline/rate limited) -->
         <article class="card">
-          <div class="badge">Pinned</div>
+          <div class="badge">Repository</div>
           <h3>project-one</h3>
-          <p>Declarative toolkit for building modular data pipelines with zero-config DX.</p>
-          <div class="tags">
+          <p>Declarative toolkit for building modular data pipelines with clean DX paradigms.</p>
+          <div class="tags" style="margin-bottom:14px;">
             <span class="tag">TypeScript</span>
             <span class="tag">Node</span>
             <span class="tag">Jest</span>
           </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/project-one" target="_blank" rel="noopener">Repository →</a></p>
+          <p><a href="https://github.com/Tronnnnnnnnnn/project-one" target="_blank" rel="noopener noreferrer">Repository →</a></p>
         </article>
+        
         <article class="card">
-          <div class="badge">New</div>
+          <div class="badge">Repository</div>
           <h3>ui-labs</h3>
-          <p>A set of accessible, themeable components with composable primitives.</p>
-          <div class="tags">
+          <p>An accessible collection of modular frontend component patterns and custom primitives.</p>
+          <div class="tags" style="margin-bottom:14px;">
             <span class="tag">React</span>
             <span class="tag">Vite</span>
             <span class="tag">Storybook</span>
           </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/ui-labs" target="_blank" rel="noopener">Repository →</a></p>
+          <p><a href="https://github.com/Tronnnnnnnnnn/ui-labs" target="_blank" rel="noopener noreferrer">Repository →</a></p>
         </article>
+
         <article class="card">
-          <div class="badge">Featured</div>
+          <div class="badge">Repository</div>
           <h3>infra-scripts</h3>
-          <p>Reusable IaC snippets and scripts that streamline deployments.</p>
-          <div class="tags">
+          <p>Automated declarative configurations and custom build scripts designed for cloud integrations.</p>
+          <div class="tags" style="margin-bottom:14px;">
             <span class="tag">Terraform</span>
             <span class="tag">Docker</span>
-            <span class="tag">GitHub Actions</span>
+            <span class="tag">CI/CD</span>
           </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/infra-scripts" target="_blank" rel="noopener">Repository →</a></p>
+          <p><a href="https://github.com/Tronnnnnnnnnn/infra-scripts" target="_blank" rel="noopener noreferrer">Repository →</a></p>
         </article>
+
         <article class="card">
-          <div class="badge" style="color: var(--warning)">Experimental</div>
+          <div class="badge">Repository</div>
           <h3>ml-playground</h3>
-          <p>Small experiments exploring embeddings, vector stores, and model tooling.</p>
-          <div class="tags">
+          <p>Experimental scripts exploring standard model setups, vector abstractions, and micro APIs.</p>
+          <div class="tags" style="margin-bottom:14px;">
             <span class="tag">Python</span>
-            <span class="tag">Notebooks</span>
             <span class="tag">FastAPI</span>
+            <span class="tag">Notebooks</span>
           </div>
-          <p><a href="https://github.com/Tronnnnnnnnnn/ml-playground" target="_blank" rel="noopener">Repository →</a></p>
+          <p><a href="https://github.com/Tronnnnnnnnnn/ml-playground" target="_blank" rel="noopener noreferrer">Repository →</a></p>
         </article>
       </div>
     </section>
 
     <section id="skills">
-      <h2 class="section-title">Skills</h2>
-      <p class="section-subtitle">Core proficiencies and tooling.</p>
+      <h2 class="section-title">Core Competency</h2>
+      <p class="section-subtitle">A structural map of development domains and technical proficiencies.</p>
       <div class="skills">
         <div class="skill">
-          <strong>Frontend</strong>
+          <strong>Frontend Architecture</strong>
           <div class="meter" style="--val: 85%"><span></span></div>
           <div class="tags" style="margin-top: 10px;">
-            <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">CSS</span><span class="tag">Accessibility</span>
+            <span class="tag">React / Next.js</span><span class="tag">CSS Grid/Flexbox</span><span class="tag">TypeScript</span><span class="tag">A11y</span>
           </div>
         </div>
         <div class="skill">
-          <strong>Backend</strong>
+          <strong>Backend & Platforms</strong>
           <div class="meter" style="--val: 80%"><span></span></div>
           <div class="tags" style="margin-top: 10px;">
-            <span class="tag">Node</span><span class="tag">Postgres</span><span class="tag">Auth</span><span class="tag">Caching</span>
+            <span class="tag">Node.js</span><span class="tag">Express/FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">REST/GraphQL</span>
           </div>
         </div>
         <div class="skill">
-          <strong>DevOps</strong>
+          <strong>DevOps & Workflow</strong>
           <div class="meter" style="--val: 70%"><span></span></div>
           <div class="tags" style="margin-top: 10px;">
-            <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">IaC</span><span class="tag">Monitoring</span>
+            <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Git & Hooks</span><span class="tag">Linux Shell</span>
           </div>
         </div>
       </div>
     </section>
 
     <section id="certifications">
-      <h2 class="section-title">Certifications</h2>
-      <p class="section-subtitle">Verified credentials and achievements.</p>
+      <h2 class="section-title">Professional Development</h2>
+      <p class="section-subtitle">In-progress learning steps and verified certifications.</p>
       <div class="cards">
-        <article class="panel">
+        <article class="panel" style="grid-column: span 12; width: 100%;">
           <div class="badge">Credly</div>
-          <h3>Python 101 With IBM</h3>
-          <p><a href="https://www.credly.com/badges/16bce584-ec62-4df5-8c1c-8c276be5ea5f/linked_in?t=t94r7o" target="_blank" rel="noopener">View credential →</a></p>
+          <h3 style="margin: 8px 0;">Python 101 With IBM</h3>
+          <p style="margin: 0 0 14px; font-size: 14px; color: var(--muted);">Verified foundational comprehension of data structures, core algorithms, and practical operations within Python-based platforms.</p>
+          <p style="margin: 0;"><a href="https://www.credly.com/badges/16bce584-ec62-4df5-8c1c-8c276be5ea5f/linked_in?t=t94r7o" target="_blank" rel="noopener noreferrer">Verify Credential Link →</a></p>
         </article>
       </div>
     </section>
 
     <section id="contact">
-      <h2 class="section-title">Contact</h2>
-      <p class="section-subtitle">Reach out for opportunities, collaborations, or questions.</p>
+      <h2 class="section-title">Let’s Connect</h2>
+      <p class="section-subtitle">Feel free to reach out with engineering opportunities or collaborative prospects.</p>
       <div class="contact">
         <div class="panel">
-          <h3>Links</h3>
+          <h3>Professional Links</h3>
+          <p style="font-size: 14px; margin-bottom: 20px; color: var(--muted);">Direct portals to active work registries, continuous records, and conversational lines.</p>
           <div class="links">
-            <a href="mailto:your.email@example.com">Email</a>
-            <a href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/in/harsha-anand-raj-pammi-561370374" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://twitter.com/your-handle" target="_blank" rel="noopener">Twitter</a>
+            <a href="mailto:harsha.pammi@outlook.com">Send Email</a>
+            <a href="https://github.com/Tronnnnnnnnnn" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a href="https://www.linkedin.com/in/harsha-anand-raj-pammi-561370374" target="_blank" rel="noopener noreferrer">LinkedIn Network</a>
           </div>
         </div>
         <div class="panel">
-          <h3>Availability</h3>
-          <p>Open to full-time roles, contract engagements, and OSS sponsorships.</p>
+          <h3>Work Availability</h3>
+          <p style="font-size: 14px; color: var(--muted); margin-bottom: 16px;">Currently open to technical full-time pathways, cloud integrations, and remote/hybrid engagements.</p>
           <div class="tags">
-            <span class="tag" style="background: linear-gradient(135deg, rgba(34,197,94,.25), rgba(16,185,129,.25)); border-color: rgba(34,197,94,.35);">Actively looking</span>
-            <span class="tag">Remote</span>
+            <span class="tag" style="background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(16,185,129,.18)); border-color: rgba(34,197,94,.3);">Open to Offers</span>
+            <span class="tag">Remote-ready</span>
             <span class="tag">Hybrid</span>
           </div>
         </div>
       </div>
     </section>
+    
     <footer>
-      <div>© <span id="year"></span> Your Name. Built with semantic HTML and modern CSS.</div>
+      <div>© <span id="year"></span> Harsha Anand Raj Pammi. Handcrafted with semantic structure and CSS styling layers.</div>
     </footer>
   </main>
 
   <script>
+    // System Year Auto-fill
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Smooth reveal on scroll using IntersectionObserver
+    // IntersectionObserver scroll entry animation
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -479,63 +551,122 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.18 });
+    }, { threshold: 0.1 });
 
-    // Queue elements for reveal
     document.querySelectorAll('.hero-card, .avatar, .card, .skill, .panel').forEach(el => observer.observe(el));
 
-    // Subtle parallax for hero section
-    const hero = document.querySelector('.hero');
+    // Desktop mouse movement hover spotlight effect configuration
+    document.addEventListener('mousemove', (e) => {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // Subtle parallax shift on page scroll
     const bg = document.querySelector('.bg-art');
-    let rafId = null;
-    function onScroll() {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
+    let scrollRafId = null;
+    function applyParallax() {
+      if (scrollRafId) return;
+      scrollRafId = requestAnimationFrame(() => {
         const y = window.scrollY || window.pageYOffset;
-        const offset = Math.min(12, y * 0.04);
+        const offset = Math.min(10, y * 0.03);
         if (bg) bg.style.transform = `translate3d(0, ${-offset}px, 0)`;
-        rafId = null;
+        scrollRafId = null;
       });
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', applyParallax, { passive: true });
 
-    // Collapsible side tray interactions
+    // Drawer Tray Toggle controls
     const tray = document.getElementById('side-tray');
     const trayOverlay = document.getElementById('tray-overlay');
+    
     function openTray(){
       tray.classList.add('open');
-      tray.setAttribute('aria-hidden','false');
+      tray.setAttribute('aria-hidden', 'false');
       trayOverlay.classList.add('show');
       trayOverlay.hidden = false;
-      document.querySelectorAll('.tray-toggle').forEach(b=>b.setAttribute('aria-expanded','true'));
+      document.querySelectorAll('.tray-toggle').forEach(b => b.setAttribute('aria-expanded', 'true'));
     }
+    
     function closeTray(){
       tray.classList.remove('open');
-      tray.setAttribute('aria-hidden','true');
+      tray.setAttribute('aria-hidden', 'true');
       trayOverlay.classList.remove('show');
-      setTimeout(()=>{ trayOverlay.hidden = true; }, 250);
-      document.querySelectorAll('.tray-toggle').forEach(b=>b.setAttribute('aria-expanded','false'));
+      setTimeout(() => { trayOverlay.hidden = true; }, 250);
+      document.querySelectorAll('.tray-toggle').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
+    
     document.querySelectorAll('.tray-toggle').forEach(btn => btn.addEventListener('click', () => {
       const isOpen = tray.classList.contains('open');
       isOpen ? closeTray() : openTray();
     }));
+    
     trayOverlay.addEventListener('click', closeTray);
-    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeTray(); });
+    window.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeTray(); });
     document.querySelectorAll('.tray a').forEach(a => a.addEventListener('click', closeTray));
-  </script>
 
-  <!-- Optional XML: Sitemap template (save as sitemap.xml when deploying) -->
-  <!--
-  <?xml version="1.0" encoding="UTF-8"?>
-  <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-      <loc>https://your-domain.tld/</loc>
-      <lastmod>2026-01-01</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>1.0</priority>
-    </url>
-  </urlset>
-  -->
+    // Dynamic GitHub Repositories Integration
+    async function fetchGitHubRepos() {
+      const username = 'Tronnnnnnnnnn';
+      const statusBadge = document.getElementById('repo-status');
+      const gridContainer = document.getElementById('projects-grid');
+      
+      try {
+        const res = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`);
+        if (!res.ok) throw new Error('API Rate Limited or Server Offline');
+        
+        const repos = await res.json();
+        const nonForks = repos.filter(repo => !repo.fork).slice(0, 4);
+        
+        if (nonForks.length > 0) {
+          gridContainer.innerHTML = ''; // Clear fallback projects once the call resolves successfully
+          
+          nonForks.forEach(repo => {
+            const cardEl = document.createElement('article');
+            cardEl.className = 'card reveal';
+            
+            // Format programming language display name
+            const lang = repo.language || 'Documentation';
+            
+            cardEl.innerHTML = `
+              <div style="display:flex; align-items:center; width:100%;">
+                <div class="badge">Repository</div>
+                ${repo.stargazers_count > 0 ? `
+                  <div class="stars-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:text-bottom;">
+                      <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    <span>${repo.stargazers_count}</span>
+                  </div>
+                ` : ''}
+              </div>
+              <h3>${repo.name}</h3>
+              <p>${repo.description || 'No description provided yet.'}</p>
+              <div class="tags" style="margin-bottom: 14px;">
+                <span class="tag">${lang}</span>
+              </div>
+              <p><a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">View Project Source →</a></p>
+            `;
+            gridContainer.appendChild(cardEl);
+          });
+          
+          statusBadge.textContent = 'Live GitHub Feed';
+          statusBadge.style.color = 'var(--success)';
+          statusBadge.style.background = 'rgba(34, 197, 94, 0.1)';
+        }
+      } catch (err) {
+        console.warn('Utilizing local static backups:', err.message);
+        // Fallbacks remain untouched inside the DOM
+      }
+    }
+    
+    // Attempt dynamic hydration when document loads
+    window.addEventListener('DOMContentLoaded', fetchGitHubRepos);
+  </script>
 </body>
 </html>
